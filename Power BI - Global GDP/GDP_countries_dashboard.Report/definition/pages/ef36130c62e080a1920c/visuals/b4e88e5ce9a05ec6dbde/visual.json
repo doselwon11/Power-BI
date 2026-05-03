@@ -1,0 +1,117 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "b4e88e5ce9a05ec6dbde",
+  "position": {
+    "x": 651.566265060241,
+    "y": 53.975903614457835,
+    "z": 3000,
+    "height": 281.44578313253015,
+    "width": 628.43373493975912,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GDP_2005_2025_powerbi_long"
+                    }
+                  },
+                  "Property": "Total GDP (Trillions)"
+                }
+              },
+              "queryRef": "GDP_2005_2025_powerbi_long.Total GDP (Trillions)",
+              "nativeQueryRef": "Total GDP (Trillions)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GDP_2005_2025_powerbi_long"
+                    }
+                  },
+                  "Property": "Growth %"
+                }
+              },
+              "queryRef": "GDP_2005_2025_powerbi_long.Growth %",
+              "nativeQueryRef": "Growth %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "GDP_2005_2025_powerbi_long"
+                  }
+                },
+                "Property": "Total GDP (Trillions)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "smallMultiplesHeader": [
+        {
+          "properties": {
+            "displayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1000000000000D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Total Global GDP'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

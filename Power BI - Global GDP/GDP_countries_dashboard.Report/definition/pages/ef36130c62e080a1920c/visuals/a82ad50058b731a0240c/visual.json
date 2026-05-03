@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.8.0/schema.json",
+  "name": "a82ad50058b731a0240c",
+  "position": {
+    "x": 10.281124497991968,
+    "y": 0,
+    "z": 0,
+    "height": 325.140562248996,
+    "width": 641.285140562249,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GDP_2005_2025_powerbi_long"
+                    }
+                  },
+                  "Property": "Year"
+                }
+              },
+              "queryRef": "GDP_2005_2025_powerbi_long.Year",
+              "nativeQueryRef": "Sum of Year",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "GDP_2005_2025_powerbi_long"
+                    }
+                  },
+                  "Property": "Total GDP (Trillions)"
+                }
+              },
+              "queryRef": "GDP_2005_2025_powerbi_long.Total GDP (Trillions)",
+              "nativeQueryRef": "Total GDP (Trillions)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "GDP_2005_2025_powerbi_long"
+                  }
+                },
+                "Property": "Total GDP (Trillions)"
+              }
+            },
+            "direction": "Descending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Global GDP Growth (2005-2025)'"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'center'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

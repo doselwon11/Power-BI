@@ -1,0 +1,18 @@
+model Model
+	culture: en-SG
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-SG
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["GDP_2005_2025_powerbi_long"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table GDP_2005_2025_powerbi_long
+
+ref cultureInfo en-SG
+

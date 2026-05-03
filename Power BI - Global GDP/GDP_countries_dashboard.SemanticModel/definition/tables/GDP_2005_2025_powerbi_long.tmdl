@@ -1,0 +1,72 @@
+table GDP_2005_2025_powerbi_long
+	lineageTag: 6e6ea44b-3a9a-433f-9b28-3eb3506e0c0f
+
+	measure 'Total GDP (Trillions)' =
+			
+			SUM('GDP_2005_2025_powerbi_long'[GDP]) / 1000000
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 7d784194-e722-4858-aa42-119a89c19386
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	measure 'Growth %' =
+			
+			VAR CurrentYear = MAX('GDP_2005_2025_powerbi_long'[Year])
+			VAR CurrentGDP =
+			    CALCULATE(
+			        SUM('GDP_2005_2025_powerbi_long'[GDP]),
+			        'GDP_2005_2025_powerbi_long'[Year] = CurrentYear
+			    )
+			VAR PrevGDP =
+			    CALCULATE(
+			        SUM('GDP_2005_2025_powerbi_long'[GDP]),
+			        'GDP_2005_2025_powerbi_long'[Year] = CurrentYear - 1
+			    )
+			RETURN
+			DIVIDE(CurrentGDP - PrevGDP, PrevGDP)
+		lineageTag: f19f11d4-2be5-49e1-aa92-3fdea7cb1036
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Country
+		dataType: string
+		lineageTag: 909c043d-8aec-4e7e-bea6-6442b62b8a9d
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: 92c27e31-51fd-41b4-8131-fe8212934800
+		summarizeBy: sum
+		sourceColumn: Year
+
+		annotation SummarizationSetBy = Automatic
+
+	column GDP
+		dataType: double
+		formatString: \$#,0.00;(\$#,0.00);\$#,0.00
+		lineageTag: 17109328-42f1-43f0-88d4-891fe6a59306
+		summarizeBy: sum
+		sourceColumn: GDP
+
+		changedProperty = DataType
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-US"}
+
+	partition GDP_2005_2025_powerbi_long = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\duyyn\Downloads\GDP_2005_2025_powerbi_long.csv"),[Delimiter=",", Columns=3, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"Country", type text}, {"Year", Int64.Type}, {"GDP", Int64.Type}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+
